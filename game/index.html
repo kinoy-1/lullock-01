@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lullock — a bedtime puzzle that dims you to sleep</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="stage">
+    <canvas id="sky" width="960" height="600" aria-label="Lullock moon dial puzzle"></canvas>
+
+    <section id="title-card" class="overlay">
+      <h1>Lullock</h1>
+      <p class="tagline">a bedtime puzzle that dims you to sleep</p>
+      <p class="how">
+        Drag a ring, slowly. Turn each ring until its stars rest on the faint
+        constellation. When a constellation settles, the room grows a little
+        darker and a little quieter. Settle all three, and the night will
+        breathe with you. There is no score, no timer, and nothing to lose.
+      </p>
+      <button id="begin" type="button">Begin, slowly</button>
+      <p class="keys">Mouse or touch: drag a ring &nbsp;·&nbsp; Keys: 1 2 3 choose a ring, ← → turn it</p>
+    </section>
+
+    <section id="goodnight-card" class="overlay hidden">
+      <h2>Goodnight.</h2>
+      <p class="tagline">The room is dark now. Sleep well.</p>
+      <button id="again" type="button">Begin again</button>
+    </section>
+
+    <div id="hud" class="hidden" aria-hidden="true">
+      <span class="hud-label">settled</span>
+      <span class="moon" data-moon="0">☾</span>
+      <span class="moon" data-moon="1">☾</span>
+      <span class="moon" data-moon="2">☾</span>
+    </div>
+
+    <button id="sound" type="button" class="hidden" aria-label="Toggle sound">sound on</button>
+    <p id="whisper" class="hidden"></p>
+  </main>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+/* Lullock — calm, low-contrast night palette. Text stays readable as the
+   scene darkens because the overlays carry their own soft glow. */
+
+:root {
+  --ink: #e8e2d4;
+  --ink-dim: #b9b2a4;
+  --gold: #e6c98a;
+  --panel: rgba(16, 18, 44, 0.55);
+  --panel-line: rgba(230, 201, 138, 0.28);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #0a0c22;
+  overflow: hidden;
+}
+
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+#stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(120% 90% at 50% 0%, #1b1e45 0%, #12142f 55%, #0a0c22 100%);
+}
+
+#sky {
+  width: min(100vw, calc(100vh * 1.6));
+  height: min(100vh, calc(100vw / 1.6));
+  display: block;
+  border-radius: 4px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+#sky.dragging { cursor: grabbing; }
+
+.overlay {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(560px, 86vw);
+  text-align: center;
+  background: var(--panel);
+  border: 1px solid var(--panel-line);
+  border-radius: 18px;
+  padding: 34px 38px 30px;
+  backdrop-filter: blur(3px);
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.45);
+}
+
+.overlay h1 {
+  margin: 0 0 6px;
+  font-size: 52px;
+  font-weight: normal;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  text-shadow: 0 0 26px rgba(230, 201, 138, 0.45);
+}
+
+.overlay h2 {
+  margin: 0 0 8px;
+  font-size: 40px;
+  font-weight: normal;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+
+.tagline {
+  margin: 0 0 18px;
+  font-style: italic;
+  font-size: 18px;
+  color: var(--ink-dim);
+}
+
+.how {
+  margin: 0 0 24px;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.keys {
+  margin: 18px 0 0;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--ink-dim);
+}
+
+button {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  color: #1a1c38;
+  background: linear-gradient(180deg, #f0d9a0, #dfc07e);
+  border: none;
+  border-radius: 999px;
+  padding: 12px 34px;
+  cursor: pointer;
+  box-shadow: 0 0 24px rgba(230, 201, 138, 0.35);
+  transition: transform 0.6s ease, box-shadow 0.6s ease, opacity 0.6s ease;
+}
+
+button:hover { transform: translateY(-1px); box-shadow: 0 0 34px rgba(230, 201, 138, 0.55); }
+button:active { transform: translateY(0); }
+
+#hud {
+  position: absolute;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  color: var(--ink-dim);
+  letter-spacing: 0.12em;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
+}
+
+#hud .moon {
+  font-size: 22px;
+  color: #5d6288;
+  transition: color 1.8s ease, text-shadow 1.8s ease;
+}
+
+#hud .moon.lit {
+  color: var(--gold);
+  text-shadow: 0 0 14px rgba(230, 201, 138, 0.8);
+}
+
+#sound {
+  position: absolute;
+  right: 18px;
+  bottom: 16px;
+  font-size: 13px;
+  padding: 7px 16px;
+  background: rgba(20, 22, 48, 0.6);
+  color: var(--ink-dim);
+  border: 1px solid var(--panel-line);
+  box-shadow: none;
+}
+
+#whisper {
+  position: absolute;
+  left: 50%;
+  top: 12%;
+  transform: translateX(-50%);
+  margin: 0;
+  font-style: italic;
+  font-size: 19px;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9);
+  opacity: 0;
+  transition: opacity 1.6s ease;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+#whisper.show { opacity: 0.92; }
+
+.hidden { display: none !important; }
